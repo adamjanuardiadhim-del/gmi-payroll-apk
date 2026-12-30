@@ -1,0 +1,24 @@
+{
+  "name": "pt-gmi-md-payroll",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "setup:android": "npx cap add android && npx capacitor-assets generate --android && npx cap sync android",
+    "setup:ios": "npx cap add ios && npx capacitor-assets generate --ios && npx cap sync ios",
+    "build:apk:win": "npx cap sync android && cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/app": "^6.0.2",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/filesystem": "^6.0.2",
+    "@capacitor/share": "^6.0.3",
+    "@capacitor/splash-screen": "^6.0.3",
+    "@capacitor/status-bar": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/ios": "^6.2.0"
+  }
+}
