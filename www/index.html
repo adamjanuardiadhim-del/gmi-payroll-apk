@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GMI Payroll" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <title>PT GMI — Dashboard Penggajian &amp; Insentif Merchandiser</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=22" />
+</head>
+<body>
+  <!-- =========================================================
+       DASHBOARD APPLICATION SHELL (Hidden on Print)
+       ========================================================= -->
+  <div class="app-shell no-print">
+    <!-- Mobile/Tablet Drawer Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">GMI</div>
+        <div class="brand-meta">
+          <h1>PT GMI Payroll</h1>
+          <span>Merchandiser System</span>
+        </div>
+        <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Tutup Menu">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu Utama">
+        <button class="nav-item active" data-tab="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Ringkasan</span>
+        </button>
+        <button class="nav-item" data-tab="payroll">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Penggajian Bulanan</span>
+        </button>
+        <button class="nav-item" data-tab="incentive">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+          <span>Insentif &amp; Log Lapangan</span>
+        </button>
+        <button class="nav-item" data-tab="master">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Master Merchandiser</span>
+        </button>
+        <button class="nav-item" data-tab="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Pengaturan &amp; Kop</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="cutoff-card">
+          <div class="cutoff-label">SIKLUS CUT-OFF AKTIF</div>
+          <div class="cutoff-dates" id="sidebarCutoffText">27/10/2026 s.d 26/11/2026</div>
+          <div class="cutoff-sub" id="sidebarDeliveryText">Penyerahan: 27 November 2026</div>
+        </div>
+        <div class="sidebar-company">PT GMI / PT Suparma Tbk</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h2 class="page-title" id="topbarTitle">Ringkasan Operasional</h2>
+            <p class="page-subtitle" id="topbarSubtitle">Monitoring penggajian &amp; insentif Merchandiser berbasis cut-off 27 s/d 26</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="control-pill">
+            <label for="globalMonth">Periode Bulan</label>
+            <input type="month" id="globalMonth" value="2026-11" />
+          </div>
+          <div class="control-pill md-selector-pill">
+            <label for="globalMd">Personel MD</label>
+            <select id="globalMd"></select>
+            <button type="button" class="pill-action-btn" id="quickAddMdBtn" title="Tambah &amp; Simpan Personel MD Baru">+ Custom</button>
+            <button type="button" class="pill-action-btn subtle" id="quickEditMdBtn" title="Ubah Nama / Profil Personel MD Aktif">Edit</button>
+          </div>
+          <button class="btn btn-primary" id="quickExportPayrollBtn" title="Cetak / Simpan PDF Penggajian (3 Halaman)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Export PDF Gaji</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Container -->
+      <main class="content">
+        <!-- =================================================
+             TAB 1: OVERVIEW / RINGKASAN
+             ================================================= -->
+        <section class="tab-panel active" id="tab-overview">
+          <div class="kpi-grid">
+            <div class="kpi-card accent-emerald">
+              <div class="kpi-head">
+                <span class="kpi-label">Total Take Home Pay (MD Aktif)</span>
+                <span class="kpi-badge" id="ovPeriodBadge">Nov 2026</span>
+              </div>
+              <div class="kpi-value" id="ovThpValue">Rp 3,426,094</div>
+              <div class="kpi-foot" id="ovThpDetail">27 hari kerja • 21 hari sewa motor</div>
+            </div>
+
+            <div class="kpi-card accent-blue">
+              <div class="kpi-head">
+                <span class="kpi-label">Total Insentif (MD Aktif)</span>
+                <span class="kpi-badge" id="ovAchBadge">113.3%</span>
+              </div>
+              <div class="kpi-value" id="ovIncentiveValue">Rp 0</div>
+              <div class="kpi-foot" id="ovIncentiveDetail">170 Pcs dari target 150 Pcs</div>
+            </div>
+
+            <div class="kpi-card accent-amber">
+              <div class="kpi-head">
+                <span class="kpi-label">Total Pengeluaran Gaji (Semua MD)</span>
+                <span class="kpi-badge" id="ovMdCountBadge">3 MD</span>
+              </div>
+              <div class="kpi-value" id="ovAllPayrollValue">Rp 0</div>
+              <div class="kpi-foot">Akumulasi rekap penggajian periode aktif</div>
+            </div>
+
+            <div class="kpi-card accent-violet">
+              <div class="kpi-head">
+                <span class="kpi-label">Total Pemasangan Banner</span>
+                <span class="kpi-badge">Fisik Unik</span>
+              </div>
+              <div class="kpi-value" id="ovTotalBannerValue">170 Pcs</div>
+              <div class="kpi-foot" id="ovBannerFoot">Aturan tim berpasangan 100% poin aktif</div>
+            </div>
+          </div>
+
+          <div class="grid-2-uneven">
+            <!-- Summary Table All MDs -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Rekapitulasi Seluruh Merchandiser</h3>
+                  <p>Status perhitungan gaji &amp; pencapaian insentif pada periode terpilih</p>
+                </div>
+                <button class="btn btn-outline btn-sm" data-goto="payroll">Buka Modul Gaji</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Merchandiser</th>
+                      <th class="text-center">Hari Kerja</th>
+                      <th class="text-center">Sewa Motor</th>
+                      <th class="text-right">Take Home Pay</th>
+                      <th class="text-center">Banner (Ach)</th>
+                      <th class="text-right">Insentif</th>
+                      <th class="text-center">Aksi PDF</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overviewMdTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Active MD Quick Card -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Profil &amp; Aksi Cepat</h3>
+                  <p>Data personel yang sedang dipilih</p>
+                </div>
+              </div>
+              <div class="profile-summary" id="overviewProfileBox"></div>
+              <div class="quick-actions-stack">
+                <button class="btn btn-primary full-width" id="ovExportPayrollBtn">
+                  Export PDF Laporan Penggajian (3 Halaman)
+                </button>
+                <button class="btn btn-secondary full-width" id="ovExportIncentiveBtn">
+                  Export PDF Laporan Insentif (2 Halaman)
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================
+             TAB 2: MODUL PENGGAJIAN BULANAN
+             ================================================= -->
+        <section class="tab-panel" id="tab-payroll">
+          <div class="payroll-layout">
+            <!-- Left Form & Breakdown -->
+            <div class="stack-col">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Input Kehadiran &amp; Sewa Motor</h3>
+                    <p>Periode cut-off otomatis tgl 27 bulan sebelumnya s/d tgl 26 bulan berjalan</p>
+                  </div>
+                  <span class="status-chip" id="payrollStatusChip">Tersimpan</span>
+                </div>
+
+                <div class="period-input-box">
+                  <div class="period-input-head">
+                    <span class="meta-k">Periode Perhitungan: <strong id="prCutoffDisplay">27/10/2026 s.d 26/11/2026</strong></span>
+                    <button type="button" class="btn btn-outline btn-sm" id="prResetPeriodBtn" title="Kembalikan ke cut-off standar tgl 27 s/d 26">Reset 27 s/d 26</button>
+                  </div>
+                  <div class="form-grid-3">
+                    <div class="form-group mb-0">
+                      <label for="prStartDate">Tanggal Mulai</label>
+                      <input type="date" id="prStartDate" />
+                    </div>
+                    <div class="form-group mb-0">
+                      <label for="prEndDate">Tanggal Akhir</label>
+                      <input type="date" id="prEndDate" />
+                    </div>
+                    <div class="form-group mb-0">
+                      <label for="prDeliveryDate">Tgl Penyerahan</label>
+                      <input type="date" id="prDeliveryDate" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="prWorkDays">Hari Kerja Aktual <span class="cyan-tag">Input</span></label>
+                    <input type="number" id="prWorkDays" min="0" max="31" step="1" />
+                    <small>Basis standar 26 hari kerja/bulan</small>
+                  </div>
+                  <div class="form-group">
+                    <label>Total Sewa Motor Harian <span class="auto-tag">Otomatis</span></label>
+                    <div class="readonly-stat-box">
+                      <strong id="prMotorDaysDisplay">21 Hari</strong>
+                      <span>Diambil dari Form Sewa Motor Harian</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="prAttendanceNote">Catatan Lampiran Bukti Absensi</label>
+                  <input type="text" id="prAttendanceNote" placeholder="Note: Bukti Absensi Kehadiran Terlampir" />
+                </div>
+
+                <!-- Lampiran Tambahan (Auto-Merge ke Export PDF — Hal 4+) -->
+                <div class="attachments-box">
+                  <div class="attachments-head">
+                    <div>
+                      <strong>Lampiran Tambahan — Auto-Merge PDF (Hal 4+)</strong>
+                      <p>File <strong>.PDF</strong> yang ditambahkan otomatis <strong>di-merge langsung</strong> ke hasil Export PDF sehingga jumlah halaman bertambah sesuai isi PDF (+ dukung JPG/PNG)</p>
+                    </div>
+                    <span class="pill-blue" id="attCountBadge">0 Lampiran</span>
+                  </div>
+
+                  <div class="att-upload-row">
+                    <input type="text" id="attTitleInput" placeholder="Judul lampiran (opsional, mis. Bukti Absensi)" />
+                    <label class="btn btn-primary btn-sm file-btn" for="prAttachmentFile">
+                      + Tambah File PDF / Gambar
+                    </label>
+                    <input type="file" id="prAttachmentFile" accept=".pdf,image/png,image/jpeg,image/webp" multiple hidden />
+                  </div>
+
+                  <div class="att-merge-summary" id="attMergeSummary" hidden></div>
+                  <div class="att-list" id="prAttachmentList"></div>
+                </div>
+
+                <!-- Toggle Tanda Tangan Digital pada PDF Gaji -->
+                <div class="sig-toggle-bar">
+                  <label class="sig-switch-label" for="prShowSigToggle">
+                    <input type="checkbox" id="prShowSigToggle" class="sig-checkbox" />
+                    <span class="sig-switch-track"></span>
+                    <span>Tampilkan Tanda Tangan Digital di PDF</span>
+                  </label>
+                  <div class="sig-toggle-right">
+                    <span class="pill-amber" id="prSigStatusBadge">Belum ada TTD</span>
+                    <button type="button" class="btn btn-outline btn-sm" data-goto="settings">Atur TTD</button>
+                  </div>
+                </div>
+
+                <div class="btn-row">
+                  <button class="btn btn-primary" id="savePayrollBtn">Simpan Rekap Penggajian</button>
+                  <button class="btn btn-success" id="prPrintPdfBtn">Cetak / Simpan PDF</button>
+                  <button class="btn btn-outline" id="prDownloadPdfBtn">Unduh File .PDF</button>
+                </div>
+              </div>
+
+              <!-- Form Sewa Motor Harian (Halaman 3 PDF) -->
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Form Sewa Motor Harian (Halaman 3 PDF)</h3>
+                    <p>Pilih tanggal kapanpun — frekuensi otomatis menyinkronkan Hari Sewa Motor &amp; THP</p>
+                  </div>
+                  <span class="pill-blue" id="motorFreqBadge">21 Hari</span>
+                </div>
+
+                <form id="motorLogForm" class="motor-add-row">
+                  <div class="form-group mb-0">
+                    <label for="motorLogDate">Pilih Tanggal Bebas</label>
+                    <input type="date" id="motorLogDate" required />
+                  </div>
+                  <div class="form-group mb-0">
+                    <label for="motorLogOwner">Pemilik Motor</label>
+                    <input type="text" id="motorLogOwner" placeholder="DITO" required />
+                  </div>
+                  <button type="submit" class="btn btn-primary motor-add-btn">+ Tambah</button>
+                </form>
+
+                <!-- Quick Multi-Date Calendar Picker -->
+                <div class="motor-cal-box">
+                  <div class="motor-cal-header">
+                    <button type="button" class="btn btn-outline btn-sm" id="motorCalPrevBtn" title="Bulan Sebelumnya">&lsaquo;</button>
+                    <strong id="motorCalMonthLabel">November 2026</strong>
+                    <button type="button" class="btn btn-outline btn-sm" id="motorCalNextBtn" title="Bulan Berikutnya">&rsaquo;</button>
+                  </div>
+                  <div class="motor-cal-weekdays">
+                    <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+                  </div>
+                  <div class="motor-cal-grid" id="motorCalGrid"></div>
+                  <div class="motor-cal-foot">
+                    <span class="muted-text">Klik tanggal di kalender untuk pilih/hapus cepat (bisa pindah bulan kapanpun)</span>
+                    <button type="button" class="btn btn-outline btn-sm" id="motorClearAllBtn">Hapus Semua</button>
+                  </div>
+                </div>
+
+                <div class="motor-table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th style="width: 44px;" class="text-center">No</th>
+                        <th>Tanggal</th>
+                        <th>Pemilik Motor</th>
+                        <th style="width: 64px;" class="text-center">Hapus</th>
+                      </tr>
+                    </thead>
+                    <tbody id="motorLogTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Formula Breakdown Card -->
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Rincian Kalkulasi Otomatis (Basis 26 Hari)</h3>
+                    <p>Mengikuti rumus standar PT GMI &amp; pembulatan rupiah terdekat</p>
+                  </div>
+                </div>
+
+                <div class="calc-list" id="payrollCalcBreakdown"></div>
+
+                <div class="terbilang-box">
+                  <div class="terbilang-label">TERBILANG (OTOMATIS DIBULATKAN KE RUPIAH TERDEKAT)</div>
+                  <div class="terbilang-text" id="prTerbilangText">Tiga Juta Empat Ratus Dua Puluh Enam Ribu Sembilan Puluh Empat Rupiah</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Mini Live A4 Preview -->
+            <div class="card preview-panel-card">
+              <div class="card-header">
+                <div>
+                  <h3>Live Preview A4 — Gaji MD (3 Halaman)</h3>
+                  <p>Hal 1: Rincian Gaji • Hal 2: Tanda Terima • Hal 3: Form Sewa Motor</p>
+                </div>
+                <div class="btn-group-inline">
+                  <button class="btn btn-outline btn-sm" id="prTogglePageBtn">Tampilkan Hal 1 Saja</button>
+                </div>
+              </div>
+              <div class="mini-preview-viewport" id="payrollLivePreview"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================
+             TAB 3: MODUL INSENTIF & LOG PEMASANGAN
+             ================================================= -->
+        <section class="tab-panel" id="tab-incentive">
+          <div class="kpi-grid">
+            <div class="kpi-card accent-emerald">
+              <div class="kpi-head">
+                <span class="kpi-label">Pencapaian Pemasangan (Ach)</span>
+                <span class="kpi-badge" id="incPctBadge">113.33%</span>
+              </div>
+              <div class="kpi-value" id="incAchValue">170 Pcs</div>
+              <div class="kpi-foot" id="incTargetFoot">Target Bulanan: 150 Pcs (100% poin tim)</div>
+            </div>
+            <div class="kpi-card accent-blue">
+              <div class="kpi-head">
+                <span class="kpi-label">Insentif Branding</span>
+                <span class="kpi-badge" id="incBrandRateBadge">Rp 5,000/Pcs</span>
+              </div>
+              <div class="kpi-value" id="incBrandValue">Rp 850,000</div>
+              <div class="kpi-foot" id="incBrandFoot">170 Pcs terakumulasi</div>
+            </div>
+            <div class="kpi-card accent-amber">
+              <div class="kpi-head">
+                <span class="kpi-label">Event, Lembur &amp; Titik Baru</span>
+                <span class="kpi-badge">Tambahan</span>
+              </div>
+              <div class="kpi-value" id="incExtraValue">Rp 0</div>
+              <div class="kpi-foot" id="incExtraFoot">0 Event • 0 Jam • 0 Titik</div>
+            </div>
+            <div class="kpi-card accent-violet">
+              <div class="kpi-head">
+                <span class="kpi-label">Total Pembayaran Insentif</span>
+                <span class="kpi-badge">Siap Cetak</span>
+              </div>
+              <div class="kpi-value" id="incTotalValue">Rp 850,000</div>
+              <div class="kpi-foot" id="incTerbilangShort">—</div>
+            </div>
+          </div>
+
+          <div class="payroll-layout">
+            <!-- Left Column: Periode Pemasangan + Input Jumlah Branding + Kalkulasi -->
+            <div class="stack-col">
+              <!-- Input Insentif & Pemasangan Branding -->
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Input Pemasangan Branding &amp; Insentif</h3>
+                    <p>Atur periode tanggal pemasangan banner dan masukkan jumlah branding yang dipasang</p>
+                  </div>
+                  <span class="status-chip">Otomatis</span>
+                </div>
+
+                <!-- Input Periode Tanggal Pemasangan Banner -->
+                <div class="period-input-box">
+                  <div class="period-input-head">
+                    <span class="meta-k">Periode Pemasangan Banner: <strong id="incCutoffDisplay">27/10/2026 s.d 26/11/2026</strong></span>
+                    <button type="button" class="btn btn-outline btn-sm" id="incResetPeriodBtn" title="Kembalikan ke cut-off standar tgl 27 s/d 26">Reset 27 s/d 26</button>
+                  </div>
+                  <div class="form-grid-3">
+                    <div class="form-group mb-0">
+                      <label for="incStartDate">Tanggal Mulai</label>
+                      <input type="date" id="incStartDate" />
+                    </div>
+                    <div class="form-group mb-0">
+                      <label for="incEndDate">Tanggal Akhir</label>
+                      <input type="date" id="incEndDate" />
+                    </div>
+                    <div class="form-group mb-0">
+                      <label for="incDeliveryDate">Tgl Penyerahan</label>
+                      <input type="date" id="incDeliveryDate" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Input Jumlah Branding yang Dipasang & Komponen Insentif -->
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="incInputBannerPcs">Jumlah Branding Dipasang (Pcs) <span class="cyan-tag">Input</span></label>
+                    <input type="number" id="incInputBannerPcs" min="0" step="1" value="0" />
+                    <small id="incBannerRateHint">Tarif Rp 5,000 / Pcs</small>
+                  </div>
+                  <div class="form-group">
+                    <label for="incInputEvent">Jumlah Event (Event)</label>
+                    <input type="number" id="incInputEvent" min="0" step="1" value="0" />
+                    <small id="incEventRateHint">Tarif Rp 100,000 / Event</small>
+                  </div>
+                  <div class="form-group">
+                    <label for="incInputLembur">Jumlah Lembur (Jam)</label>
+                    <input type="number" id="incInputLembur" min="0" step="any" value="0" />
+                    <small id="incLemburRateHint">Tarif Rp 25,000 / Jam</small>
+                  </div>
+                  <div class="form-group">
+                    <label for="incInputTitik">Pencarian Titik Branding (Titik)</label>
+                    <input type="number" id="incInputTitik" min="0" step="1" value="0" />
+                    <small id="incTitikRateHint">Tarif Rp 15,000 / Titik</small>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="incNoteInput">Catatan Lampiran Insentif</label>
+                  <input type="text" id="incNoteInput" placeholder="Note: Bukti Pemasangan Branding Terlampir" />
+                </div>
+
+                <!-- Toggle Tanda Tangan Digital pada PDF Insentif -->
+                <div class="sig-toggle-bar">
+                  <label class="sig-switch-label" for="incShowSigToggle">
+                    <input type="checkbox" id="incShowSigToggle" class="sig-checkbox" />
+                    <span class="sig-switch-track"></span>
+                    <span>Tampilkan Tanda Tangan Digital di PDF</span>
+                  </label>
+                  <div class="sig-toggle-right">
+                    <span class="pill-amber" id="incSigStatusBadge">Belum ada TTD</span>
+                    <button type="button" class="btn btn-outline btn-sm" data-goto="settings">Atur TTD</button>
+                  </div>
+                </div>
+
+                <div class="btn-row">
+                  <button type="button" class="btn btn-primary" id="saveIncentiveBtn">Simpan Data Insentif</button>
+                  <button type="button" class="btn btn-success" id="incPrintPdfBtn">Cetak / Simpan PDF (2 Hal)</button>
+                  <button type="button" class="btn btn-outline" id="incDownloadPdfBtn">Unduh File .PDF</button>
+                </div>
+              </div>
+
+              <!-- Rincian Kalkulasi Insentif Otomatis -->
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Rincian Kalkulasi Insentif Otomatis</h3>
+                    <p>Berdasarkan jumlah branding terpasang dan tarif standar personel MD</p>
+                  </div>
+                </div>
+
+                <div class="calc-list" id="incentiveCalcBreakdown"></div>
+
+                <div class="terbilang-box">
+                  <div class="terbilang-label">TERBILANG INSENTIF</div>
+                  <div class="terbilang-text" id="incTerbilangFull">—</div>
+                </div>
+              </div>
+
+              <!-- Lampiran Bukti Event & Lembur (Grid 4 Foto GPS — A4) -->
+              <div class="card" id="eventProofCard">
+                <div class="card-header">
+                  <div>
+                    <h3>Lampiran Bukti Event &amp; Lembur (Grid 4 Foto)</h3>
+                    <p>Unggah bukti foto GPS <strong>Loading In &amp; Loading Out</strong> — otomatis menjadi halaman lampiran A4 pada PDF Insentif</p>
+                  </div>
+                  <span class="status-chip" id="eventProofCountChip">0 Event</span>
+                </div>
+
+                <!-- Tambah / Edit Event -->
+                <div class="event-add-box" id="eventFormBox">
+                  <input type="hidden" id="evtEditId" />
+                  <div class="period-input-head">
+                    <span class="meta-k"><strong id="evtFormHeading">Tambah Kegiatan Event Baru</strong></span>
+                    <button type="button" class="btn btn-outline btn-sm" id="syncEventToIncBtn" title="Salin jumlah event lengkap (4/4 foto) ke form insentif di atas">Sinkronkan ke Insentif</button>
+                  </div>
+                  <div class="form-grid-2">
+                    <div class="form-group mb-0">
+                      <label for="evtNamaInput">Nama Event *</label>
+                      <input type="text" id="evtNamaInput" placeholder="Contoh: Event WTD" />
+                    </div>
+                    <div class="form-group mb-0">
+                      <label for="evtLokasiInput">Lokasi / Venue *</label>
+                      <input type="text" id="evtLokasiInput" placeholder="Contoh: Hotel Mercure Surabaya Grand Mirama" />
+                    </div>
+                    <div class="form-group mb-0">
+                      <label for="evtTanggalInput">Tanggal Event</label>
+                      <input type="date" id="evtTanggalInput" />
+                    </div>
+                    <div class="form-group mb-0">
+                      <label for="evtPicSelect">PIC Merchandiser</label>
+                      <select id="evtPicSelect"></select>
+                    </div>
+                  </div>
+                  <div class="event-add-foot">
+                    <div class="form-group mb-0" style="flex: 1;">
+                      <label for="evtKoordinatInput">Koordinat Venue (Opsional)</label>
+                      <input type="text" id="evtKoordinatInput" placeholder="Contoh: -7.289903, 112.739947" />
+                    </div>
+                    <button type="button" class="btn btn-outline" id="cancelEditEventBtn" hidden>Batal</button>
+                    <button type="button" class="btn btn-primary" id="addEventProofBtn">+ Tambah Event</button>
+                  </div>
+                </div>
+
+                <!-- Ringkasan & Daftar Event -->
+                <div class="event-summary-bar" id="eventSummaryBar"></div>
+                <div class="event-list" id="eventProofList"></div>
+
+                <!-- Editor 4 Slot Foto GPS untuk Event Terpilih -->
+                <div class="event-editor-panel" id="eventProofEditor" hidden></div>
+              </div>
+            </div>
+
+            <!-- Right Column: Live Preview A4 Insentif MD -->
+            <div class="card preview-panel-card">
+              <div class="card-header">
+                <div>
+                  <h3 id="incPreviewTitle">Live Preview A4 — Insentif MD (2 Halaman)</h3>
+                  <p id="incPreviewSub">Hal 1: Laporan Pembayaran Insentif • Hal 2: Tanda Terima</p>
+                </div>
+                <div class="btn-group-inline">
+                  <button class="btn btn-outline btn-sm" id="incTogglePageBtn">Tampilkan Hal 1 Saja</button>
+                  <button class="btn btn-primary btn-sm" id="incQuickDownloadBtn">Export PDF</button>
+                </div>
+              </div>
+              <div class="mini-preview-viewport" id="incentiveLivePreview"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================
+             TAB 4: MASTER MERCHANDISER
+             ================================================= -->
+        <section class="tab-panel" id="tab-master">
+          <div class="grid-2-uneven">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Daftar Master Merchandiser</h3>
+                  <p>Profil biodata &amp; rekening bank per personel (gaji standar &amp; tarif insentif diatur terpusat di Pengaturan &amp; Kop)</p>
+                </div>
+                <button class="btn btn-primary btn-sm" id="addNewMdBtn">+ Tambah Merchandiser</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Nama Lengkap &amp; Panggilan</th>
+                      <th>No. KTP</th>
+                      <th>Bank &amp; Rekening</th>
+                      <th class="text-right">Gaji/Month</th>
+                      <th class="text-center">Target</th>
+                      <th class="text-center">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="masterMdTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 id="mdFormTitle">Edit Master Merchandiser</h3>
+                  <p>Perubahan langsung memperbarui perhitungan gaji &amp; PDF</p>
+                </div>
+              </div>
+
+              <form id="masterMdForm">
+                <input type="hidden" id="mdId" />
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="mdFullName">Nama Lengkap</label>
+                    <input type="text" id="mdFullName" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="mdNickName">Nama Panggilan</label>
+                    <input type="text" id="mdNickName" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="mdAddress">Alamat KTP</label>
+                  <textarea id="mdAddress" rows="2" required></textarea>
+                </div>
+
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label for="mdKtp">No. KTP</label>
+                    <input type="text" id="mdKtp" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="mdBank">Nama Bank</label>
+                    <input type="text" id="mdBank" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="mdAccount">No. Rekening</label>
+                    <input type="text" id="mdAccount" required />
+                  </div>
+                </div>
+
+                <div class="info-banner" style="margin-top: 4px;">
+                  <div>
+                    <span class="meta-k">Tarif Gaji &amp; Insentif:</span>
+                    <strong>Berlaku sama untuk semua personel MD</strong>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" data-goto="settings">Atur di Pengaturan &amp; Kop</button>
+                </div>
+
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary">Simpan Data Merchandiser</button>
+                  <button type="button" class="btn btn-outline" id="cancelMdEditBtn">Batal / Reset</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================
+             TAB 5: PENGATURAN PENANDATANGAN, KOP & TARIF GLOBAL
+             ================================================= -->
+        <section class="tab-panel" id="tab-settings">
+          <div class="grid-2-equal">
+            <!-- Global Salary & Incentive Rates (Applies to ALL MDs) -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Komponen Gaji Standar &amp; Tarif Insentif (Semua MD)</h3>
+                  <p>Nilai berlaku seragam untuk seluruh personel Merchandiser dan langsung memperbarui kalkulasi &amp; PDF</p>
+                </div>
+              </div>
+              <form id="globalRatesForm">
+                <h4 class="form-section-title" style="margin-top: 0;">Komponen Gaji Standar (Basis 26 Hari Kerja)</h4>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="setUpah">Upah Pokok (Rp)</label>
+                    <input type="number" id="setUpah" min="0" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setUangMakan">Uang Makan (Rp)</label>
+                    <input type="number" id="setUangMakan" min="0" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setTunjKehadiran">Tunjangan Kehadiran (Rp)</label>
+                    <input type="number" id="setTunjKehadiran" min="0" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setTunjKesehatan">Tunjangan Kesehatan (Rp)</label>
+                    <input type="number" id="setTunjKesehatan" min="0" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setSewaMotorRate">Tarif Sewa Motor / Bulan (Rp)</label>
+                    <input type="number" id="setSewaMotorRate" min="0" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setBaseDays">Basis Hari Kerja / Bulan</label>
+                    <input type="number" id="setBaseDays" min="1" max="31" value="26" required />
+                  </div>
+                </div>
+
+                <h4 class="form-section-title">Target &amp; Tarif Insentif</h4>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="setTargetBanner">Target Banner Bulanan (Pcs)</label>
+                    <input type="number" id="setTargetBanner" min="1" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setRateBranding">Tarif Insentif Branding / Pcs (Rp)</label>
+                    <input type="number" id="setRateBranding" min="0" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setRateEvent">Tarif Insentif Event / Event (Rp)</label>
+                    <input type="number" id="setRateEvent" min="0" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setRateLembur">Tarif Insentif Lembur / Jam (Rp)</label>
+                    <input type="number" id="setRateLembur" min="0" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setRateTitik">Tarif Pencarian Titik Baru / Titik (Rp)</label>
+                    <input type="number" id="setRateTitik" min="0" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setTargetEvent">Target Event Bulanan (Event)</label>
+                    <input type="number" id="setTargetEvent" min="1" value="3" required />
+                  </div>
+                </div>
+
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary">Simpan Komponen Gaji &amp; Tarif Insentif</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="stack-col">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Pengaturan Kop Surat &amp; Pejabat Penandatangan</h3>
+                    <p>Otomatis diterapkan pada seluruh cetakan PDF Penggajian &amp; Insentif</p>
+                  </div>
+                </div>
+                <form id="settingsForm">
+                  <div class="form-group">
+                    <label for="setCompanyName">Nama Perusahaan (Kop Surat)</label>
+                    <input type="text" id="setCompanyName" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setCompanyAddress">Baris Alamat, Telepon, Fax &amp; Website</label>
+                    <textarea id="setCompanyAddress" rows="3" required></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="setCity">Kota Tanggal Dokumen</label>
+                    <input type="text" id="setCity" required />
+                  </div>
+
+                  <h4 class="form-section-title">Blok Otorisasi Tanda Tangan</h4>
+                  <div class="form-grid-3">
+                    <div class="form-group">
+                      <label for="setCreatedBy">Dibuat Oleh</label>
+                      <input type="text" id="setCreatedBy" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="setApprovedBy">Disetujui Oleh</label>
+                      <input type="text" id="setApprovedBy" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="setProcessedBy">Diproses Oleh</label>
+                      <input type="text" id="setProcessedBy" required />
+                    </div>
+                  </div>
+
+                  <!-- Tanda Tangan Digital (Dibuat Oleh) -->
+                  <div class="sig-config-box">
+                    <div class="sig-config-head">
+                      <div>
+                        <strong>Tanda Tangan Digital — <span id="sigOwnerNameLabel">I Made Arya</span></strong>
+                        <p>Muncul otomatis di atas nama <em>Dibuat Oleh</em> (Gaji Hal 1, Sewa Motor Hal 3 &amp; Insentif Hal 1)</p>
+                      </div>
+                      <label class="sig-switch-label" for="setShowSigToggle" title="Aktifkan atau nonaktifkan tanda tangan pada hasil PDF">
+                        <input type="checkbox" id="setShowSigToggle" class="sig-checkbox" />
+                        <span class="sig-switch-track"></span>
+                        <span id="setShowSigText">Aktif</span>
+                      </label>
+                    </div>
+
+                    <label class="sig-dropzone" id="sigDropZone" for="sigFileInput" title="Klik atau tarik &amp; lepas file gambar tanda tangan (PNG transparan disarankan)">
+                      <div id="sigPreviewContent" class="sig-placeholder">
+                        <strong>+ Tarik &amp; Lepas / Unggah Gambar Tanda Tangan</strong>
+                        <span>Format PNG / JPG / WEBP (background transparan disarankan)</span>
+                      </div>
+                      <input type="file" id="sigFileInput" accept="image/png,image/jpeg,image/webp" hidden />
+                    </label>
+
+                    <div class="sig-actions-row">
+                      <button type="button" class="btn btn-outline btn-sm" id="openSigDrawBtn">Gambar Tanda Tangan</button>
+                      <button type="button" class="btn btn-outline btn-sm" id="clearSigBtn" hidden>Hapus TTD</button>
+                    </div>
+
+                    <!-- Inline Canvas Pad untuk Tanda Tangan Langsung -->
+                    <div class="sig-pad-wrap" id="sigPadWrap" hidden>
+                      <div class="sig-pad-head">
+                        <span>Tulis tanda tangan di kotak putih (mouse / sentuhan layar):</span>
+                      </div>
+                      <canvas id="sigCanvas" class="sig-canvas" width="520" height="170"></canvas>
+                      <div class="sig-pad-actions">
+                        <button type="button" class="btn btn-outline btn-sm" id="sigPadClearBtn">Bersihkan</button>
+                        <button type="button" class="btn btn-outline btn-sm" id="sigPadCancelBtn">Tutup</button>
+                        <button type="button" class="btn btn-primary btn-sm" id="sigPadSaveBtn">Gunakan Tanda Tangan</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="btn-row">
+                    <button type="submit" class="btn btn-primary">Simpan Kop &amp; Penandatangan</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Manajemen Database Lokal &amp; Backup</h3>
+                    <p>Seluruh data tersimpan otomatis di browser (localStorage)</p>
+                  </div>
+                </div>
+
+              <div class="backup-stack">
+                <div class="backup-item">
+                  <div>
+                    <strong>Export Backup JSON</strong>
+                    <p>Unduh seluruh master MD, rekap penggajian, log pemasangan, dan pengaturan.</p>
+                  </div>
+                  <button class="btn btn-outline btn-sm" id="exportJsonBtn">Export JSON</button>
+                </div>
+
+                <div class="backup-item">
+                  <div>
+                    <strong>Import Backup JSON</strong>
+                    <p>Pulihkan database dari berkas backup JSON sebelumnya.</p>
+                  </div>
+                  <label class="btn btn-outline btn-sm file-btn">
+                    Import JSON
+                    <input type="file" id="importJsonInput" accept=".json" hidden />
+                  </label>
+                </div>
+
+                <div class="backup-item danger-box">
+                  <div>
+                    <strong>Reset ke Seed Data Awal (November 2026)</strong>
+                    <p>Mengembalikan data awal MOHAMAD ANGGEL FRANSDITO sesuai file acuan <code>gaji MD 2026</code> &amp; brief.</p>
+                  </div>
+                  <button class="btn btn-danger btn-sm" id="resetSeedBtn">Reset Data Awal</button>
+                </div>
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar (Visible on Phone <= 768px) -->
+  <nav class="mobile-bottom-nav no-print" id="mobileBottomNav" aria-label="Navigasi Cepat HP">
+    <button type="button" class="mob-nav-btn active" data-tab="overview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Ringkas</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-tab="payroll">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span>Gaji</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-tab="incentive">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+      <span>Insentif</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-tab="master">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      <span>Master</span>
+    </button>
+    <button type="button" class="mob-nav-btn" id="mobMoreMenuBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <span>Menu</span>
+    </button>
+  </nav>
+
+  <!-- Custom Personel MD Quick Modal -->
+  <div id="customMdModal" class="modal-backdrop no-print" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="customMdModalTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="customMdModalTitle">Tambah Personel MD Custom</h3>
+          <p id="customMdModalSub">Data akan langsung disimpan ke daftar Personel MD &amp; Master Merchandiser</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeCustomMdModalBtn" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="customMdModalForm">
+        <input type="hidden" id="qMdId" />
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="qMdFullName">Nama Lengkap MD *</label>
+            <input type="text" id="qMdFullName" placeholder="Contoh: BUDI SANTOSO" required />
+          </div>
+          <div class="form-group">
+            <label for="qMdNickName">Nama Panggilan *</label>
+            <input type="text" id="qMdNickName" placeholder="Contoh: Budi" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="qMdAddress">Alamat KTP</label>
+          <input type="text" id="qMdAddress" placeholder="Alamat lengkap sesuai KTP" />
+        </div>
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label for="qMdKtp">No. KTP</label>
+            <input type="text" id="qMdKtp" placeholder="16 digit NIK" />
+          </div>
+          <div class="form-group">
+            <label for="qMdBank">Nama Bank</label>
+            <input type="text" id="qMdBank" value="BCA" />
+          </div>
+          <div class="form-group">
+            <label for="qMdAccount">No. Rekening</label>
+            <input type="text" id="qMdAccount" placeholder="Nomor rekening" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelCustomMdModalBtn">Batal</button>
+          <button type="submit" class="btn btn-primary" id="saveCustomMdModalBtn">Simpan Personel MD</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DEDICATED A4 PRINT ROOT (Visible ONLY when Printing)
+       ========================================================= -->
+  <div id="printRoot" class="print-only"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <!-- PDF.js & pdf-lib for rendering/merging uploaded PDF attachments into A4 preview & export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
+  <!-- Optional CDN for Direct .PDF File Download (falls back cleanly to Print A4 if offline) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <!-- Local zero-dependency PDF merger (100% offline Auto-Merge PDF) -->
+  <script src="pdf-merger.js?v=22" defer></script>
+  <script src="mobile-bridge.js?v=23" defer></script>
+  <script src="app.js?v=23" defer></script>
+</body>
+</html>
